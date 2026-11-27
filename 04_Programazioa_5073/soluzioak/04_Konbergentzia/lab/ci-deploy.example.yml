@@ -1,0 +1,60 @@
+name: Konbergentzia 3.5 · deployment example
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_PATH: 04_Programazioa_5073/soluzioak/04_Konbergentzia/lab
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - run: uv run --project "$LAB_PATH" --locked pytest -q "$LAB_PATH"
+
+  deploy:
+    needs: tests
+    runs-on: ubuntu-latest
+    environment: aws-academy
+    env:
+      AWS_DEFAULT_REGION: ${{ vars.AWS_REGION }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+      ECR_REPO: ${{ vars.ECR_REPO }}
+      ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+      ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+      ECS_CONTAINER: ${{ vars.ECS_CONTAINER }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Publish and deploy to the existing lab service
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${AWS_SESSION_TOKEN:?Academic session token required}" "${AWS_DEFAULT_REGION:?}"
+          : "${ECR_REPO:?}" "${ECS_CLUSTER:?}" "${ECS_SERVICE:?}" "${ECS_CONTAINER:?}"
+          account="$(aws sts get-caller-identity --query Account --output text)"
+          registry="$account.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com"
+          image="$registry/$ECR_REPO:$GITHUB_SHA"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+          docker build --target web --tag "$image" "$LAB_PATH"
+          docker push "$image"
+          digest="$(aws ecr describe-images --repository-name "$ECR_REPO" --image-ids imageTag="$GITHUB_SHA" --query 'imageDetails[0].imageDigest' --output text)"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          task="$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text)"
+          aws ecs describe-task-definition --task-definition "$task" --query taskDefinition --output json |
+            jq -e --arg container "$ECS_CONTAINER" --arg image "$registry/$ECR_REPO@$digest" '
+              if ([.containerDefinitions[] | select(.name == $container)] | length) == 1 then
+                del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy,.deregisteredAt) |
+                (.containerDefinitions[] | select(.name == $container) | .image) = $image
+              else error("expected exactly one target container") end
+            ' > new-task.json
+          revision="$(aws ecs register-task-definition --cli-input-json file://new-task.json --query taskDefinition.taskDefinitionArn --output text)"
+          aws ecs update-service --cluster "$ECS_CLUSTER" --service "$ECS_SERVICE" --task-definition "$revision" --query service.serviceName
+          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE"
+          active="$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text)"
+          test "$active" = "$revision"

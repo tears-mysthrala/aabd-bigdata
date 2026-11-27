@@ -1,0 +1,13 @@
+[project]
+name = "konbergentzia-lab"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "boto3>=1.42,<2",
+    "fastapi>=0.121,<1",
+    "psycopg[binary]>=3.2,<4",
+    "uvicorn>=0.38,<1",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "moto[dynamodb,s3]>=5.1,<6", "pytest>=8,<10"]
