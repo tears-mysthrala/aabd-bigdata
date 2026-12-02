@@ -1,12 +1,12 @@
 {
-  "activities": 108,
+  "activities": 112,
   "activity_types": {
     "assign": 16,
-    "folder": 5,
+    "folder": 6,
     "forum": 1,
     "page": 1,
-    "resource": 60,
-    "url": 25
+    "resource": 62,
+    "url": 26
   },
   "assignments": [
     {
@@ -887,6 +887,27 @@
     },
     {
       "kind": "file",
+      "path": "00_Transversal/azterketak/5071_8_Robotika.docx",
+      "sha256": "a814cdf27ef4d07758864422f3e6aab4460433105f249dc7dd18cfc973e82435",
+      "source": "https://elearning20.hezkuntza.net/012053/mod/resource/view.php?id=66405",
+      "status": "verified"
+    },
+    {
+      "kind": "file",
+      "path": "00_Transversal/azterketak/1.1_ultrasoinu_sentsorea_soluzioa.ipynb",
+      "sha256": "0214c1ebd49807be163617a13c8e7c17ca331d802faef6860bb843520005f584",
+      "source": "https://elearning20.hezkuntza.net/012053/pluginfile.php/91827/mod_folder/content/0/1.1_ultrasoinu_sentsorea_soluzioa.ipynb?forcedownload=1",
+      "status": "verified"
+    },
+    {
+      "kind": "file",
+      "path": "00_Transversal/azterketak/hc_sr04_irakurketak.csv",
+      "sha256": "d38310929e17d4bd92538fb6577f9a8be1be59537cf6c7a46ecdda68a91f4b99",
+      "source": "https://elearning20.hezkuntza.net/012053/pluginfile.php/91827/mod_folder/content/0/hc_sr04_irakurketak.csv?forcedownload=1",
+      "status": "verified"
+    },
+    {
+      "kind": "file",
       "path": "materialak/5072_4_Ikasketa_EzGainbegiratua.pdf",
       "sha256": "c49eb91f319d99f8609d3e22a6e27dfa855f10078fd7451942e15fff88489532",
       "source": "https://elearning20.hezkuntza.net/012053/mod/resource/view.php?id=64798",
@@ -936,6 +957,26 @@
     },
     {
       "kind": "file",
+      "path": "materialak/5073_3_GenAI.pdf",
+      "sha256": "48d6090eab4551a524604c689dcd92cace967925cab0a05e0b2a33e8cd50d916",
+      "source": "https://elearning20.hezkuntza.net/012053/mod/resource/view.php?id=64706",
+      "status": "verified"
+    },
+    {
+      "kind": "external notebook",
+      "path": "materialak/3_Apunteetako_adibideak_URLa.ipynb",
+      "sha256": "f22c6c94092dacc19cef863e1b56cd2b0a166612e5424d49ae05de95d84650f8",
+      "source": "https://colab.research.google.com/drive/19GaMWq26gtNVExPsZ2l18sROs8wTXXgt?usp=sharing",
+      "status": "verified"
+    },
+    {
+      "activity": "https://elearning20.hezkuntza.net/012053/mod/url/view.php?id=64801",
+      "kind": "external link",
+      "source": "https://colab.research.google.com/drive/19GaMWq26gtNVExPsZ2l18sROs8wTXXgt?usp=sharing",
+      "status": "downloaded and verified"
+    },
+    {
+      "kind": "file",
       "path": "materialak/5073_4_Konbergentzia.pdf",
       "sha256": "63021b06cabeaf1a8aff652b9899a49fc4cf629cd08ce2843495530640ae34ec",
       "source": "https://elearning20.hezkuntza.net/012053/mod/resource/view.php?id=65795",
@@ -944,7 +985,7 @@
     {
       "kind": "external notebook",
       "path": "materialak/4_Apunteetako_ADIBIDEAK_URLa.ipynb",
-      "sha256": "77c1c2a5f662996646944099a22931d92c3cf8f12d81b7d3a5bc85bbc873d180",
+      "sha256": "0d2f0028898e336f8149d8f5dbb23a5818a0b0ccbf29164e69a0acabf98b4dfb",
       "source": "https://drive.google.com/file/d/1AYi3JyMJiG_E5xzTek7T8kM5Axra0Z04/view?usp=sharing",
       "status": "verified"
     },
