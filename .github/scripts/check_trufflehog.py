@@ -1,8 +1,8 @@
-"""Accept only four reviewed false positives from two immutable commits.
+"""Accept only reviewed false positives from immutable commits.
 
-The Box match is base64 PNG data in the COMPAS notebook. Both JDBC matches
-are Docker lab URLs without passwords; credentials come from private files.
-The fourth occurrence is the same password-free URL in the regression fixture.
+The Box and Aiven matches are base64 PNG data in the COMPAS and Vision
+notebooks. The JDBC matches are password-free Docker lab URLs and a test
+fixture for one of those URLs.
 Exceptions bind the detector, decoder, path, commit, line and raw-value hash.
 Verified findings, unexpected verification errors and changed occurrences fail.
 Never print raw findings: scanner reports may contain credentials.
@@ -42,6 +42,20 @@ REVIEWED = {
         ".github/scripts/test_check_trufflehog.py",
         19,
         "043c0a46083815638940040f372a20ea8db3f232d459a27c7216de3096a4773c",
+    ),
+    (
+        "1f7ce31d3330b04f14aac786fbbcec536b41f301",
+        "Aiven",
+        "02_AA_Ereduak_5071/soluzioak/02_Ikusmena/ikusmena.ipynb",
+        115,
+        "a683ca787a3a6b7c85eef6a2b6da3de7a35f378ef34dae48b4c0e3fd3628f032",
+    ),
+    (
+        "1f7ce31d3330b04f14aac786fbbcec536b41f301",
+        "Box",
+        "02_AA_Ereduak_5071/soluzioak/02_Ikusmena/ikusmena.ipynb",
+        174,
+        "2537421804e4c425f1be9778e33bd944493a062726a734d08891808e395e7862",
     ),
 }
 
