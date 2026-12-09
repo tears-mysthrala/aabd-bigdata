@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Programación 5073 · Curso y simulacro</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#15181e);--panel:light-dark(#fff,#20252d);--text:light-dark(#18232d,#e9eef4);--muted:light-dark(#526170,#b7c3ce);--line:light-dark(#d5dce4,#414e5c);--accent:light-dark(#145f73,#8ad5e5);--soft:light-dark(#e7f3f5,#203b45);--warn:light-dark(#80451a,#ffd2a7);--good:light-dark(#166339,#9ce5b5)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 22px 80px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.16;font-weight:600;margin:12px 0 20px;max-width:800px}h2{font-size:1.6rem;line-height:1.3;font-weight:600}h3{font-size:1.12rem;line-height:1.4;font-weight:600;margin:26px 0 8px}p{margin:8px 0 18px}.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-size:.78rem;font-weight:600}.muted,small{color:var(--muted)}.lede{max-width:780px}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.panel{background:var(--panel);padding:24px;border:1px solid var(--line);border-radius:12px;margin:20px 0}.note{border-left:3px solid var(--accent);padding:10px 18px;background:var(--soft);margin:20px 0}.error{color:var(--warn)}button,select,input,textarea{font:inherit}button,select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:9px 14px}button{cursor:pointer;white-space:normal;text-align:left}button:hover{background:var(--soft)}button:disabled{opacity:.6;cursor:default}button.primary,button[aria-pressed=true],button[aria-selected=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent);overflow-wrap:anywhere}nav{margin:28px 0;border-bottom:1px solid var(--line);padding-bottom:18px}label{display:block}select{max-width:100%;width:100%}pre{background:var(--bg);padding:18px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,monospace}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}details{margin:18px 0}summary{cursor:pointer;color:var(--accent);font-weight:500;min-height:44px;padding:8px 0}textarea{display:block;width:100%;min-height:150px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:12px;resize:vertical}.columns{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px}.chapters{display:grid;align-content:start;gap:8px;margin-top:20px}.chapters button{font-size:.93rem}.qgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:20px 0}.qgrid button{text-align:center;padding:8px 3px;min-width:0}.qgrid button.answered{box-shadow:inset 0 -4px var(--accent)}.qgrid button.wrong{box-shadow:inset 0 -4px var(--warn)}.qgrid button.right{box-shadow:inset 0 -4px var(--good)}.options{display:grid;gap:12px;margin:20px 0}.option{display:flex;align-items:flex-start;gap:14px;padding:12px;border:1px solid var(--line);border-radius:7px;cursor:pointer}.option input{margin-top:7px;flex:none;accent-color:var(--accent)}.option span{min-width:0;overflow-wrap:anywhere}.feedback{padding:14px 0;min-height:30px}.checks label{display:flex;align-items:flex-start;gap:12px;margin:12px 0}.checks input{flex:none;margin-top:8px}.checks span{min-width:0}table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-weight:600}.tablewrap{overflow:auto}ul{padding-left:23px}.split{justify-content:space-between}.meta{font-size:.9rem}.stage{color:var(--accent)}[hidden]{display:none!important}.linklist{display:grid;gap:8px}footer{border-top:1px solid var(--line);padding-top:18px;margin-top:40px}.resultnum{font-size:1.4rem;font-weight:600}progress{width:100%;accent-color:var(--accent)}
+@media(max-width:700px){main{padding:20px 14px 50px}.panel{padding:18px}.columns{grid-template-columns:minmax(0,1fr);gap:6px}.chapters{display:block}.chapters button{margin:0 4px 8px 0}.qgrid{grid-template-columns:repeat(6,1fr)}nav button{flex:1}.bar>button{max-width:100%}h2{font-size:1.4rem}}
+@media print{nav,.chapters,button,textarea{display:none!important}.panel{break-inside:avoid}body{background:#fff;color:#000}main{max-width:none}.columns{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">AABD · Programación para IA · 5073</div>
+<h1>Comprende el recorrido.<br>Practica el examen completo.</h1>
+<p class="lede">Del código Python al contrato de inferencia: curso por bloques, 30 preguntas con cuatro opciones y una práctica completa con datos, pistas y solución.</p>
+<div class="bar meta"><span>Teoría: 3 puntos</span><span>·</span><span>Práctica: 7 puntos</span><span>·</span><span>Funciona sin conexión</span></div>
+<p class="muted meta">Material propio de autoestudio basado en los apuntes locales. El formato 30 preguntas + práctica procede de la guía docente; las preguntas del simulacro, el CSV y el baremo práctico son propuestas de preparación.</p>
+</header>
+<nav class="bar" role="tablist" aria-label="Secciones del curso">
+<button id="tab-course" role="tab" aria-selected="true" aria-controls="view-course">Curso</button>
+<button id="tab-test" role="tab" aria-selected="false" aria-controls="view-test">Test de 30</button>
+<button id="tab-practice" role="tab" aria-selected="false" aria-controls="view-practice">Práctica de 7 puntos</button>
+<button id="tab-sources" role="tab" aria-selected="false" aria-controls="view-sources">Guía y fuentes</button>
+</nav>
+<section id="view-course" role="tabpanel" aria-labelledby="tab-course">
+<div class="note">Ruta de estudio: <strong>Python → datos → split → pipeline → evaluación → entrada validada.</strong> En teoría se evalúa para qué y por qué; en la práctica debes adaptar el código y justificar tus decisiones.</div>
+<div class="columns"><aside class="chapters" id="chapters" aria-label="Lecciones"></aside><article class="panel" id="lesson"></article></div>
+<div class="bar split"><span id="course-progress" class="muted" aria-live="polite"></span><button id="lesson-read">Marcar lección repasada</button></div>
+</section>
+<section id="view-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+<h2>Simulacro teórico · 30 preguntas</h2>
+<p>Una respuesta correcta por pregunta. Puedes dejarla en blanco y volver después. En modo examen las soluciones aparecen al entregar; en modo estudio puedes comprobar cada respuesta.</p>
+<div class="bar"><label for="test-mode">Modo</label><select id="test-mode" style="width:auto"><option value="exam">Examen · corregir al entregar</option><option value="study">Estudio · comprobar pregunta</option></select><button id="test-new">Nuevo intento</button><span id="test-clock" class="muted" aria-live="off"></span></div>
+<p class="meta muted">Duración orientativa: 35 minutos de teoría, propuesta del simulacro. El reloj es informativo. La cuantía de penalización no está en la guía: se registran aciertos, errores y blancos, sin nota penalizada.</p>
+<div id="test-grid" class="qgrid" aria-label="Navegación por preguntas"></div>
+<div class="panel"><div id="question-number" class="eyebrow"></div><h3 id="question-text"></h3><fieldset id="question-options" class="options" style="border:0;padding:0"><legend class="muted meta">Marca una opción</legend></fieldset><div class="bar"><button id="test-blank">Dejar en blanco</button><button id="test-check">Comprobar respuesta</button></div><div id="test-feedback" class="feedback" role="status"></div><div class="bar split"><button id="test-prev">Anterior</button><button id="test-next">Siguiente</button></div></div>
+<div class="bar split"><span id="test-progress" role="status"></span><button id="test-submit" class="primary">Entregar las 30 preguntas</button></div>
+<section id="test-results" class="panel" hidden aria-label="Resultados"><h3>Resultado del intento</h3><div id="result-counts" class="resultnum" role="status"></div><p id="result-detail"></p><div id="result-topics"></div><div class="bar"><button id="review-wrong">Ir al primer error o blanco</button><button id="export-result">Guardar resultado</button></div></section>
+</section>
+<section id="view-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+<div id="practice-intro"></div>
+<div class="note"><strong>Condiciones de práctica:</strong> 115 minutos orientativos; PDF local disponible, sin Internet ni IA. Descarga el CSV y la plantilla antes de empezar. La página sirve para estudiar y tomar notas: <strong>el código se ejecuta en Jupyter, no aquí.</strong></div>
+<div class="bar"><button id="download-csv" class="primary">Descargar CSV</button><button id="download-starter">Descargar notebook vacío</button><button id="download-notes">Guardar mis notas</button></div>
+<div id="practice-parts"></div>
+<section class="panel"><h2>Autoevaluación de la práctica</h2><p>Marca solo lo que hayas comprobado en tu notebook y puedas explicar. Esta suma es una autoevaluación: la página no ejecuta ni corrige tu código.</p><div id="rubric-checks" class="checks"></div><p id="rubric-total" role="status"></p></section>
+<details class="panel" id="solution"><summary>Ver solución completa y rúbrica · después de intentarlo</summary><p>La solución utiliza el mismo CSV sintético. Crea una carpeta nueva de resultados en cada ejecución; no modifica el archivo de entrada. Conserva las explicaciones y compara tu razonamiento, no solo los números.</p><div class="bar"><button id="download-solution">Descargar notebook resuelto</button><button id="download-script">Descargar solución Python</button></div><pre><code id="solution-code"></code></pre><div id="solution-rubric"></div></details>
+</section>
+<section id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+<h2>Qué está documentado y qué es propuesta</h2>
+<div class="panel"><h3>Guía docente · Moodle 64153</h3><ul><li>30 preguntas teóricas de cuatro opciones, sobre 3 puntos, sin apuntes ni ordenador.</li><li>Los errores penalizan. No se especifica la cuantía en la copia disponible.</li><li>Práctica Jupyter sobre 7 puntos con CSV sucio, PDFs de clase, sin Internet ni asistentes.</li><li>Habilidades: list comprehension, limpieza Pandas, Pipeline, desbalance, interpretación de métricas y BaseModel con field_validator.</li></ul><p>Las preguntas de esta página proceden del simulacro A del repositorio, elaborado para autoestudio y vinculado a fuentes docentes. No son las preguntas oficiales del examen.</p></div>
+<div class="panel"><h3>Alcance del curso</h3><p>Se priorizan los temas 1 y 2 y el bloque 3A de Scikit-Learn, FastAPI y Streamlit. MCP se incluye porque aparece en la guía de examen. Hugging Face, LangChain y RAG están en los apuntes generales; su presencia no permite afirmar que ya se hayan impartido ni que sean el centro de este simulacro.</p><p>La práctica usa cuatro cámaras ficticias y lecturas independientes. La etiqueta describe una anomalía actual; no es una predicción de avería futura ni una prueba de mantenimiento predictivo.</p><p>Los tiempos 35 + 115 minutos y el reparto P1–P4 son del simulacro, no instrucciones oficiales adicionales.</p></div>
+<div class="linklist">
+<a href="../../../04_Programazioa_5073/materialak/Moodle_page_64153.md">Guía docente preservada</a>
+<a href="../../../04_Programazioa_5073/materialak/5073_1_Lengoaiak.pdf">Tema 1 · lenguajes y herramientas</a>
+<a href="../../../04_Programazioa_5073/materialak/5073_2_Datu_Zientzia.pdf">Tema 2 · ciencia de datos</a>
+<a href="../../../04_Programazioa_5073/materialak/5073_3_Programazioa.pdf">Tema 3 · programación de IA</a>
+<a href="../../../04_Programazioa_5073/materialak/Mock_Exams_2026-10/EXAMEN_A.md">Enunciado canónico del simulacro A</a>
+<a href="../../MOCK_EXAMS_2026-10/COBERTURA.md#programacion">Trazabilidad por pregunta y apartado</a>
+</div><details><summary>Integridad de las fuentes utilizadas</summary><pre id="source-hashes"></pre></details>
+</section>
+<footer class="muted meta">Curso de repaso · 5 de noviembre de 2026 · El progreso, las respuestas y las notas se guardan solo en este navegador si permite almacenamiento local. <span id="storage-state" role="status"></span></footer>
+</main>
+<script type="application/json" id="course-data">__COURSE_DATA__</script>
+<script>
+(()=>{
+ 'use strict';
+ const data=JSON.parse(document.getElementById('course-data').textContent);
+ const $=id=>document.getElementById(id);
+ const KEY='aabd-programacion-curso-v2';
+ const initial=()=>({view:'course',lesson:0,read:[],q:0,answers:{},submitted:false,mode:'exam',checked:{},notes:['','','',''],checks:[],started:null,finished:null});
+ let state=initial();
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.version===2){const candidate=saved.state;if(candidate&&typeof candidate==='object')state={...state,...candidate};}}catch(e){$('storage-state').textContent='El almacenamiento local no está disponible; usa las descargas para conservar tu trabajo.';}
+ if(!['course','test','practice','sources'].includes(state.view))state.view='course';
+ if(!Number.isInteger(state.lesson)||!data.lessons[state.lesson])state.lesson=0;
+ if(!Number.isInteger(state.q)||!data.questions[state.q])state.q=0;
+ if(!['exam','study'].includes(state.mode))state.mode='exam';
+ if(!Array.isArray(state.read))state.read=[];
+ if(!Array.isArray(state.checks))state.checks=[];
+ if(!Array.isArray(state.notes))state.notes=['','','',''];
+ if(!state.answers||typeof state.answers!=='object')state.answers={};
+ if(!state.checked||typeof state.checked!=='object')state.checked={};
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:2,state}));}catch(e){$('storage-state').textContent='No se pudo guardar el progreso. Puedes exportarlo con los botones de descarga.';}}
+ function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+ function download(name,text,type='text/plain;charset=utf-8'){const url=URL.createObjectURL(new Blob([text],{type}));const a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+ function view(name){state.view=name;['course','test','practice','sources'].forEach(k=>{$('view-'+k).hidden=k!==name;$('tab-'+k).setAttribute('aria-selected',String(k===name));});if(name==='test'&&!state.started){state.started=Date.now();}save();}
+ ['course','test','practice','sources'].forEach(k=>{$('tab-'+k).onclick=()=>view(k);$('tab-'+k).onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=['course','test','practice','sources'];let i=tabs.indexOf(k);i=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;view(tabs[i]);$('tab-'+tabs[i]).focus();};});
+ function renderLesson(){const lesson=data.lessons[state.lesson];$('lesson').replaceChildren(node('div','LECCIÓN '+(state.lesson+1)+' / '+data.lessons.length,'eyebrow'),node('h2',lesson.title));lesson.sections.forEach(([title,text])=>{$('lesson').append(node('h3',title),node('p',text));});$('lesson').append(node('h3','Ejemplo trabajado'));const pre=node('pre');pre.append(node('code',lesson.example));$('lesson').append(pre,node('div','Error frecuente: '+lesson.trap,'note'),node('h3','Antes de continuar'),node('p',lesson.challenge));const d=node('details');d.append(node('summary','Contrastar mi razonamiento'),node('p',lesson.answer));$('lesson').append(d,node('p','Fuente: '+lesson.source,'muted meta'));$('chapters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state.lesson)));$('course-progress').textContent=state.read.length+' de '+data.lessons.length+' lecciones marcadas como repasadas';$('lesson-read').textContent=state.read.includes(state.lesson)?'Desmarcar lección':'Marcar lección repasada';}
+ data.lessons.forEach((lesson,i)=>{const b=node('button',(i+1)+'. '+lesson.title);b.onclick=()=>{state.lesson=i;renderLesson();save();};$('chapters').append(b);});
+ $('lesson-read').onclick=()=>{state.read=state.read.includes(state.lesson)?state.read.filter(i=>i!==state.lesson):[...state.read,state.lesson];renderLesson();save();};
+ function answered(i){return Number.isInteger(state.answers[i])&&state.answers[i]>=0&&state.answers[i]<4;}
+ const lessonForQuestion=[0,0,1,1,1,0,0,2,2,3,3,3,4,4,5,5,5,5,5,6,6,6,6,6,6,6,7,8,8,8];
+ function renderTest(){const q=data.questions[state.q];$('test-mode').value=state.mode;$('question-number').textContent='PREGUNTA '+(state.q+1)+' / 30';$('question-text').textContent=q.text;$('question-options').querySelectorAll('label').forEach(n=>n.remove());q.options.forEach((text,i)=>{const label=node('label',undefined,'option');const input=document.createElement('input');input.type='radio';input.name='answer';input.value=i;input.checked=state.answers[state.q]===i;input.disabled=state.submitted;input.onchange=()=>{state.answers[state.q]=i;delete state.checked[state.q];save();renderTest();};label.append(input,node('span',String.fromCharCode(65+i)+') '+text));$('question-options').append(label);});
+ const reveal=state.submitted||(state.mode==='study'&&state.checked[state.q]);$('test-feedback').replaceChildren();if(reveal){const correct=answered(state.q)&&state.answers[state.q]===q.answer;const verdict=!answered(state.q)?'En blanco.':correct?'Respuesta correcta.':'Respuesta incorrecta.';$('test-feedback').append(node('strong',verdict+' Correcta: '+String.fromCharCode(65+q.answer)+'.'),node('p',q.reason));const b=node('button','Repasar el bloque relacionado');b.onclick=()=>{state.lesson=lessonForQuestion[state.q];renderLesson();view('course');};$('test-feedback').append(b);}
+ $('test-check').hidden=state.mode!=='study'||state.submitted;$('test-blank').disabled=state.submitted;$('test-prev').disabled=state.q===0;$('test-next').disabled=state.q===29;$('test-submit').disabled=state.submitted;$('test-mode').disabled=state.submitted;
+ $('test-grid').querySelectorAll('button').forEach((b,i)=>{b.className=answered(i)?'answered':'';if(state.submitted)b.className=answered(i)&&state.answers[i]===data.questions[i].answer?'right':'wrong';b.setAttribute('aria-pressed',String(i===state.q));b.setAttribute('aria-label','Pregunta '+(i+1)+(answered(i)?', respondida':', en blanco'));});const count=data.questions.filter((q,i)=>answered(i)).length;$('test-progress').textContent=count+' respondidas · '+(30-count)+' en blanco';$('test-results').hidden=!state.submitted;if(state.submitted)renderResults();clock();}
+ data.questions.forEach((q,i)=>{const b=node('button',String(i+1));b.onclick=()=>{state.q=i;renderTest();save();};$('test-grid').append(b);});
+ $('test-blank').onclick=()=>{delete state.answers[state.q];delete state.checked[state.q];renderTest();save();};$('test-check').onclick=()=>{state.checked[state.q]=true;renderTest();save();};$('test-prev').onclick=()=>{if(state.q>0)state.q--;renderTest();save();};$('test-next').onclick=()=>{if(state.q<29)state.q++;renderTest();save();};
+ $('test-mode').onchange=()=>{state.mode=$('test-mode').value;renderTest();save();};
+ $('test-submit').onclick=()=>{state.submitted=true;state.finished=Date.now();renderTest();save();$('test-results').scrollIntoView({block:'nearest'});};
+ $('test-new').onclick=()=>{if(Object.keys(state.answers).length&&!confirm('¿Empezar un nuevo intento? Se borrarán las respuestas de este intento. El curso y las notas de práctica se conservan.'))return;state.answers={};state.checked={};state.submitted=false;state.q=0;state.started=Date.now();state.finished=null;renderTest();save();};
+ function result(){let correct=0,wrong=0,blank=0;data.questions.forEach((q,i)=>{if(!answered(i))blank++;else if(state.answers[i]===q.answer)correct++;else wrong++;});return{correct,wrong,blank};}
+ function renderResults(){const r=result();$('result-counts').textContent=r.correct+' aciertos · '+r.wrong+' errores · '+r.blank+' blancos';$('result-detail').textContent='Acierto bruto: '+(100*r.correct/30).toFixed(1)+' %. No es la nota oficial: falta la cuantía de penalización. Revisa tanto errores como blancos.';$('result-topics').replaceChildren(node('h3','Dónde conviene repasar'));const list=node('ul');data.lessons.forEach((lesson,k)=>{const indexes=data.questions.map((q,i)=>i).filter(i=>lessonForQuestion[i]===k);const missed=indexes.filter(i=>!answered(i)||state.answers[i]!==data.questions[i].answer);if(missed.length)list.append(node('li',lesson.title+': '+missed.length+' pendientes de '+indexes.length));});$('result-topics').append(list);$('review-wrong').disabled=r.wrong+r.blank===0;}
+ $('review-wrong').onclick=()=>{state.q=data.questions.findIndex((q,i)=>!answered(i)||state.answers[i]!==q.answer);renderTest();save();$('question-number').scrollIntoView({block:'start'});};
+ $('export-result').onclick=()=>download('resultado-test-programacion.json',JSON.stringify({fecha:new Date().toISOString(),tipo:'Simulacro propio; sin nota penalizada',modo:state.mode,...result(),respuestas:data.questions.map((q,i)=>({pregunta:i+1,marcada:answered(i)?String.fromCharCode(65+state.answers[i]):null,correcta:String.fromCharCode(65+q.answer),motivo:q.reason}))},null,2),'application/json');
+ function clock(){if(!state.started){$('test-clock').textContent='El reloj empieza al abrir el test.';return;}const elapsed=Math.max(0,Math.floor(((state.finished||Date.now())-state.started)/1000));$('test-clock').textContent='Tiempo: '+Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0')+(state.submitted?' · entregado':'');}setInterval(clock,1000);
+ $('practice-intro').innerHTML=data.practiceIntro;
+ data.practiceSections.forEach((html,i)=>{const part=node('section',undefined,'panel');const statement=node('div');statement.innerHTML='<h3>P'+(i+1)+'</h3>'+html;const details=node('details');details.append(node('summary','Ver una pista'),node('p',data.hints[i]));const label=node('label','Mi planteamiento, decisiones y resultados');label.htmlFor='practice-note-'+i;const notes=document.createElement('textarea');notes.id='practice-note-'+i;notes.value=state.notes[i]||'';notes.placeholder='Anota tu razonamiento. Ejecuta el código en tu notebook.';notes.oninput=()=>{state.notes[i]=notes.value;save();};part.append(statement,details,label,notes);$('practice-parts').append(part);});
+ const criteria=[['P1 · Inspección y normalización con comprehension',.5],['P1 · Deduplicación, reglas y descartes con motivo',.75],['P1 · Interpretación de la pérdida de datos',.25],['P2 · Split C04, clases y separación comprobados',.5],['P2 · Pipeline y fit solo con train',1],['P2 · Justificación de class_weight',.5],['P3 · Métricas, reporte y matriz correctos',1],['P3 · Comparación con siempre-cero y análisis de FP/FN',.75],['P3 · Limitaciones del conjunto sintético',.25],['P4 · BaseModel y validadores de rangos/finitud',.75],['P4 · Pruebas de extremos y datos inválidos',.5],['P4 · Inferencia, columnas y clase positiva correctas',.25]];
+ function score(){const total=criteria.reduce((sum,criterion,i)=>sum+(state.checks.includes(i)?criterion[1]:0),0);$('rubric-total').textContent='Autoevaluación declarada: '+total.toFixed(2)+' / 7 puntos. Requiere revisión de código y razonamiento.';}
+ criteria.forEach(([text,weight],i)=>{const label=node('label');const c=document.createElement('input');c.type='checkbox';c.checked=state.checks.includes(i);c.onchange=()=>{state.checks=c.checked?[...new Set([...state.checks,i])]:state.checks.filter(x=>x!==i);score();save();};label.append(c,node('span',text+' · '+weight+' puntos'));$('rubric-checks').append(label);});
+ $('solution-code').textContent=data.solutionCode;$('solution-rubric').innerHTML=data.rubric;$('source-hashes').textContent=JSON.stringify(data.sources,null,2);
+ $('download-csv').onclick=()=>download('refrigeracion.csv',data.csv,'text/csv;charset=utf-8');
+ $('download-starter').onclick=()=>download('practica-programacion.ipynb',JSON.stringify(data.starterNotebook,null,2),'application/x-ipynb+json');
+ $('download-solution').onclick=()=>download('solucion-programacion.ipynb',JSON.stringify(data.solutionNotebook,null,2),'application/x-ipynb+json');
+ $('download-script').onclick=()=>download('solucion-programacion.py',data.solutionCode,'text/x-python;charset=utf-8');
+ $('download-notes').onclick=()=>download('mis-notas-programacion.md','# Notas de práctica\n\n'+state.notes.map((text,i)=>'## P'+(i+1)+'\n\n'+text).join('\n\n'));
+ renderLesson();renderTest();score();view(state.view);
+})();
+</script>
+</body>
+</html>
