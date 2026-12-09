@@ -1,0 +1,8 @@
+[project]
+name = "aabd-ikusmena-5071"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["albumentations", "matplotlib", "numpy", "opencv-python-headless", "scikit-learn"]
+
+[dependency-groups]
+dev = ["ipykernel", "nbclient"]

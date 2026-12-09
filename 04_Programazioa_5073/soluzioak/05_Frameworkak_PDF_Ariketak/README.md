@@ -5,6 +5,11 @@
 `5073_3_Frameworkak_PDF_Ariketak.py`-n sarrera bat dauka; koadernoak sarrera
 horiek gaika erakusten ditu.
 
+2026-12-09ko GenAI edizioak 4.2 atalean Transformers v5eko adibideak
+eguneratu ditu. Ikusi [GenAI 4.2 eta 5.3ko ebazpenak](genai_pipeline/README.md):
+hoteleko iritzien sailkapena, galdera-erantzuna, laburpena eta ViT bidezko
+irudi-sailkapena, eta OpenRouter bidezko JSON erauzketa.
+
 ## Egoera
 
 - **1.x**: scikit-learn kodea prest. Train/test banaketa aurreprozesamenduaren
