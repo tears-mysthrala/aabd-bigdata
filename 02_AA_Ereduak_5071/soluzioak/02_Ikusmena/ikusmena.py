@@ -220,7 +220,7 @@ def authorized_audit(path):
         or groups.shape != labels.shape
         or groups.dtype.kind not in "US"
         or not np.isfinite(features).all()
-        or not np.all(np.char.strip(groups) != "")
+        or not np.all(np.char.str_len(np.char.strip(groups)) > 0)
     ):
         raise ValueError(
             "NPZ: X matrize numeriko finitua, y etiketak eta groups etiketak espero dira"

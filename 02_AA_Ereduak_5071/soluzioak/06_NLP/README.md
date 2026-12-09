@@ -1,7 +1,7 @@
 # NLP 5071 · Tokenización
 
 La práctica 1.1 compara dos frases, tres pares de traducciones y el coste
-hipotético de procesar mensajes. [Notebook docente de referencia](../../../00_Transversal/azterketak/1.1_tokenizazioa_euskara_ingelesa_soluzioa.ipynb).
+hipotético de procesar mensajes. [Notebook docente de referencia](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/00_Transversal/azterketak/1.1_tokenizazioa_euskara_ingelesa_soluzioa.ipynb).
 
 - [Notebook ejecutado](tokenizazioa.ipynb).
 - [Script equivalente](tokenizazioa.py). Desde esta carpeta, usa

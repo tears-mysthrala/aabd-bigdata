@@ -1,6 +1,6 @@
 # RetailEUS · Talde-kontratuaren zirriborroa
 
-[ANEXO1-Eus jatorrizko txantiloia](../../materialak/ANEXO1-Eus.docx) eta
+[ANEXO1-Eus jatorrizko txantiloia](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/08_Erronka2_RetailEUS/materialak/ANEXO1-Eus.docx) eta
 [65852 Moodle zeregina](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=65852).
 
 ## Taldeak adosteko proposamena

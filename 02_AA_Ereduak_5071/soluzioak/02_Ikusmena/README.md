@@ -1,8 +1,6 @@
 # 5071 · Ikusmena (RA2 / RA6)
 
-Ariketen iturria [5071_02_Ikusmena.pptx](../../../00_Transversal/azterketak/5071_02_Ikusmena.pptx)
-da, [2026-12-09ko Moodle snapshot-ekoa](https://github.com/tears-mysthrala/aabd-bigdata/blob/4b1710088797efad4461769091d2a200ba68b80b/00_Transversal/azterketak/5071_02_Ikusmena.pptx).
-Ikusi
+Ariketen iturria [5071_02_Ikusmena.pptx](https://github.com/tears-mysthrala/aabd-bigdata/blob/4b1710088797efad4461769091d2a200ba68b80b/00_Transversal/azterketak/5071_02_Ikusmena.pptx) da, 2026-12-09ko Moodle snapshot-ekoa. Ikusi
 [koaderno exekutagarria](ikusmena.ipynb) eta [Python script-a](ikusmena.py).
 Diapositibek aipatzen dituzten jatorrizko koadernoak ez datoz aurkezpenarekin.
 

@@ -25,11 +25,39 @@ directorio de trabajo. En Compose, la API solo se publica en localhost y el
 puerto de PostgreSQL queda en la red interna. La ruta /db confirma SELECT 1.
 El último comando retira los contenedores y los volúmenes de ese proyecto.
 
-Para 4.3, publica mensajes retenidos en los tres topics de la guía y consulta
-ambas suscripciones. En la prueba local, el broker Mosquitto se abre en
-127.0.0.1 dentro de un contenedor aislado sin puertos publicados. La suscripción
-de temperatura recibe sala y cocina. La de sala recibe la luz y la
-temperatura de sala.
+## MQTT · práctica 4.3
+
+El broker y los clientes se ejecutan dentro del mismo contenedor, que
+solo tiene acceso a loopback. La primera publicación espera a que arranque
+el broker. Cada suscripción termina tras dos mensajes o un tiempo de espera
+de cinco segundos.
+
+```sh
+(
+  set -eu
+  broker=$(docker run --rm -d --network none --entrypoint mosquitto eclipse-mosquitto:2)
+  trap 'docker stop "$broker" >/dev/null' EXIT
+
+  docker exec "$broker" sh -ec '
+    for attempt in 1 2 3 4 5; do
+      if mosquitto_pub -h 127.0.0.1 -t etxea/sala/argi -m on -r 2>/dev/null; then
+        exit 0
+      fi
+      sleep 1
+    done
+    echo "Mosquitto no respondió en el tiempo esperado." >&2
+    exit 1
+  '
+  docker exec "$broker" mosquitto_pub -h 127.0.0.1 -t etxea/sala/tenperatura -m 21 -r
+  docker exec "$broker" mosquitto_pub -h 127.0.0.1 -t etxea/sukaldea/tenperatura -m 23 -r
+  docker exec "$broker" mosquitto_sub -h 127.0.0.1 -t 'etxea/+/tenperatura' -C 2 -W 5 -v
+  docker exec "$broker" mosquitto_sub -h 127.0.0.1 -t 'etxea/sala/#' -C 2 -W 5 -v
+)
+```
+
+La primera suscripción recibe las dos temperaturas. La segunda recibe el
+estado de la luz y la temperatura de la sala. El contenedor se retira al
+salir del bloque.
 
 ## AWS Academy · prácticas 2.3, 2.5, 2.6, 3.3, 3.5 y 7.1
 

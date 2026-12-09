@@ -1,7 +1,7 @@
 # GenAI · 4.2 Pipeline API
 
-El [PDF de GenAI](../../../../materialak/5073_3_GenAI.pdf), páginas 4–6,
-y el [cuaderno docente](../../../../materialak/3_Apunteetako_adibideak_URLa.ipynb)
+El [PDF de GenAI](https://github.com/tears-mysthrala/aabd-bigdata/blob/4b1710088797efad4461769091d2a200ba68b80b/materialak/5073_3_GenAI.pdf), páginas 4–6,
+y el [cuaderno docente](https://github.com/tears-mysthrala/aabd-bigdata/blob/4b1710088797efad4461769091d2a200ba68b80b/materialak/3_Apunteetako_adibideak_URLa.ipynb)
 corresponden al [snapshot Moodle del 9 de diciembre de 2026](https://github.com/tears-mysthrala/aabd-bigdata/tree/4b1710088797efad4461769091d2a200ba68b80b/materialak).
 El ejercicio de las reseñas corresponde al §4.2 de esa edición. La revisión
 actualiza las demostraciones de preguntas y resumen a `text-generation`.

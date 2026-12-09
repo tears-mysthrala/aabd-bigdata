@@ -3,8 +3,8 @@
 Preparación de las 29 prácticas numeradas de la edición sincronizada el 27 de noviembre.
 Los diseños son propuestas de trabajo. Las pruebas de AWS, hardware y equipo se completan en el lab.
 
-- [Apuntes 5073.4](../../../materialak/5073_4_Konbergentzia.pdf)
-- [Notebook docente con código base](../../../materialak/4_Apunteetako_ADIBIDEAK_URLa.ipynb)
+- [Apuntes 5073.4](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/materialak/5073_4_Konbergentzia.pdf)
+- [Notebook docente con código base](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/materialak/4_Apunteetako_ADIBIDEAK_URLa.ipynb)
 
 ## 1 · Convergencia
 
@@ -81,8 +81,8 @@ implementar y demostrar las extensiones en el lab.
 ## Evidencias y código del laboratorio
 
 Las pruebas locales están en [lab](lab/README.md). Incluyen la construcción de
-la imagen y la comprobación de PostgreSQL, las suscripciones MQTT y el replay
-del estado del Arduino. La API de 7.1 implementa consultas, cache, histórico,
+la imagen, la comprobación de PostgreSQL, las suscripciones MQTT y la
+simulación del enclavamiento y el rearme sin acceso a GPIO. La API de 7.1 implementa consultas, cache, histórico,
 manejo de errores y exportación. Los tests usan Moto para DynamoDB/S3 y un
 doble para Bedrock. La plantilla de CI está lista para revisar y activar en
 el entorno del curso.

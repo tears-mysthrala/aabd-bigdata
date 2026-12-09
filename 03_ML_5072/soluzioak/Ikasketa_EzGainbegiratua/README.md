@@ -4,9 +4,9 @@ Las tres tareas corresponden a la sección 11 del snapshot Moodle del 27 de novi
 
 | Tarea | Enunciado del snapshot | Python | Orange |
 | --- | --- | --- | --- |
-| [66252 · K-means](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66252) | [PDF](../../../materialak/Kmeans_Orange_Python.pdf) | [Notebook](kmeans.ipynb) · [script](kmeans.py) | [Flujo Iris](iris_kmeans.ows) |
-| [66253 · PCA](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66253) | [PDF](../../../materialak/PCA_Orange_Python.pdf) | [Notebook](pca.ipynb) · [script](pca.py) | [Flujo Wine](wine_pca.ows) |
-| [66270 · Segmentación](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66270) | [PDF](../../../materialak/PCA_Kmeans_Ariketa.pdf) | [Notebook](wholesale.ipynb) · [script](wholesale.py) | [Flujo Wholesale](wholesale_pca_kmeans.ows) |
+| [66252 · K-means](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66252) | [PDF](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/materialak/Kmeans_Orange_Python.pdf) | [Notebook](kmeans.ipynb) · [script](kmeans.py) | [Flujo Iris](iris_kmeans.ows) |
+| [66253 · PCA](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66253) | [PDF](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/materialak/PCA_Orange_Python.pdf) | [Notebook](pca.ipynb) · [script](pca.py) | [Flujo Wine](wine_pca.ows) |
+| [66270 · Segmentación](https://elearning20.hezkuntza.net/012053/mod/assign/view.php?id=66270) | [PDF](https://github.com/tears-mysthrala/aabd-bigdata/blob/ccda93df57d076b81d1a94b38c76242da046091a/materialak/PCA_Kmeans_Ariketa.pdf) | [Notebook](wholesale.ipynb) · [script](wholesale.py) | [Flujo Wholesale](wholesale_pca_kmeans.ows) |
 
 Desde esta carpeta, ejecuta `uv sync --locked` y `uv run --locked jupyter lab`.
 Para ejecutar un script con ventanas de gráficos, usa `uv run --locked python kmeans.py`
