@@ -1,12 +1,12 @@
 {
-  "activities": 115,
+  "activities": 116,
   "activity_types": {
     "assign": 16,
     "data": 1,
     "folder": 6,
     "forum": 1,
     "page": 1,
-    "resource": 62,
+    "resource": 63,
     "url": 28
   },
   "assignments": [
@@ -905,6 +905,13 @@
       "path": "00_Transversal/azterketak/hc_sr04_irakurketak.csv",
       "sha256": "d38310929e17d4bd92538fb6577f9a8be1be59537cf6c7a46ecdda68a91f4b99",
       "source": "https://elearning20.hezkuntza.net/012053/pluginfile.php/91827/mod_folder/content/0/hc_sr04_irakurketak.csv?forcedownload=1",
+      "status": "verified"
+    },
+    {
+      "kind": "file",
+      "path": "00_Transversal/azterketak/5071_02_Ikusmena.pptx",
+      "sha256": "312d17689a50636e1ab7f30b929c39355c36c0fa8aa429b41a968d03671924ea",
+      "source": "https://elearning20.hezkuntza.net/012053/mod/resource/view.php?id=66508",
       "status": "verified"
     },
     {
