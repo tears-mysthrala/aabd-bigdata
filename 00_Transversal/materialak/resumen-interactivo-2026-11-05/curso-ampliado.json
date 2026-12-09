@@ -1,0 +1,144 @@
+{
+  "lessons": [
+    {
+      "title": "Python y herramientas: entender qué resuelve cada una",
+      "source": "5073_1_Lengoaiak.pdf; Moodle_page_64153.md, preguntas de lenguaje y MCP.",
+      "sections": [
+        ["Elegir lenguaje por el problema", "Python dispone de un ecosistema amplio de análisis, ML y automatización. R destaca en estadística y análisis; Java tiene un papel importante en sistemas robustos y en el ecosistema Big Data; JavaScript permite construir interfaces y ejecutar código en el navegador. Son usos típicos, no exclusividades. En teoría debes explicar por qué elegirías una opción para un contexto, no solo recordar su nombre."],
+        ["Programa, biblioteca, entorno e IDE", "Un programa organiza instrucciones y funciones. Una biblioteca ofrece código reutilizable. El entorno virtual separa las dependencias de un proyecto de las de otro. El IDE ayuda a editar y depurar. Ninguno sustituye al resto: abrir un notebook en un editor no garantiza que su kernel tenga las bibliotecas necesarias."],
+        ["Entorno frente a rama", "Una rama de Git organiza una línea de cambios del código. Un entorno virtual aísla paquetes y versiones. Puedes tener dos ramas que usen el mismo entorno, o dos entornos para probar versiones distintas del mismo código. Un requirements.txt registra dependencias; no guarda tu historial de código."],
+        ["MCP y agentes", "MCP permite conectar aplicaciones de IA con herramientas y fuentes de contexto mediante una interfaz común. Piensa en la conexión del agente con una base de datos o repositorio. No entrena el modelo, no sustituye Git y no concede permisos de escritura por sí mismo."]
+      ],
+      "example": "Situación: dos prácticas necesitan versiones incompatibles de una biblioteca.\nDecisión: entornos separados.\nSituación: quieres desarrollar una mejora sin mezclarla con la versión estable.\nDecisión: una rama de Git.\nSituación: un agente necesita consultar una fuente externa mediante una interfaz estándar.\nConcepto: MCP.",
+      "trap": "Confundir la herramienta con el objetivo: que un script arranque no demuestra que resuelva correctamente el problema.",
+      "challenge": "Explica a otra persona la diferencia entre editor, entorno virtual y rama sin usar la palabra «aislamiento» para las tres.",
+      "answer": "El editor permite escribir y depurar; el entorno fija las dependencias con las que se ejecuta; la rama organiza versiones y cambios del código."
+    },
+    {
+      "title": "Python para datos: transformar, filtrar y leer formatos",
+      "source": "5073_1_Lengoaiak.ipynb, §3–4; guía docente, Python Oinarriak.",
+      "sections": [
+        ["List comprehension paso a paso", "En [expresión for elemento in colección if condición], la condición decide qué elementos pasan y la expresión construye el valor de salida. Una comprehension crea una lista nueva; no modifica mágicamente la lista original. El orden de las operaciones y la diferencia entre valor e índice son esenciales."],
+        ["Normalizar columnas", "strip elimina espacios de los extremos, lower cambia letras a minúsculas y replace sustituye caracteres. Normalizar facilita escribir filtros sin errores tipográficos. Revisa si dos nombres originales terminan siendo iguales: « Stock » y «stock» colisionan después de esta transformación."],
+        ["lambda, map y filter", "Una lambda define una función breve. map aplica una transformación a cada elemento y filter conserva los que cumplen una condición. En Python 3 producen iteradores; list permite materializar sus resultados. Usa la forma que explique mejor la intención, no la que parezca más corta."],
+        ["Texto JSON frente a objetos Python", "json.loads interpreta una cadena JSON y devuelve objetos Python; json.dumps hace el recorrido contrario. JSON facilita intercambiar datos, YAML suele expresar configuración y Pickle conserva objetos Python. Deserializar Pickle o joblib de origen desconocido puede ejecutar código; cambiar la extensión no elimina ese riesgo."],
+        ["Git en el flujo de trabajo", "git status muestra cambios; git add selecciona contenido para staging; git commit crea una revisión local. Publicar en un remoto es una operación posterior. Un merge integra líneas de desarrollo y puede requerir resolver conflictos; no equivale a instalar dependencias."]
+      ],
+      "example": "columnas = [' Temperatura C ', 'POTENCIA W']\nnormalizadas = [c.strip().lower().replace(' ', '_') for c in columnas]\n# ['temperatura_c', 'potencia_w']\n\nresultado = [x*x for x in [1, 2, 3] if x > 1]\n# [4, 9]\n\nimport json\nobjeto = json.loads('{\"stock\": 4}')\ntexto = json.dumps(objeto)",
+      "trap": "json.dumps no lee una cadena JSON para convertirla en diccionario; serializa un objeto hacia texto.",
+      "challenge": "¿Qué produce [x + 1 for x in [0, 2, 5] if x >= 2] y por qué?",
+      "answer": "[3, 6]. Pasan 2 y 5; a cada uno se le suma 1. El 0 queda fuera antes de construir su valor de salida."
+    },
+    {
+      "title": "NumPy: forma, selección y cálculo vectorizado",
+      "source": "5073_2_Datu_Zientzia.pdf, arrays, reshape y máscaras; notebook §1.",
+      "sections": [
+        ["Qué representa un array", "Un array tiene forma (shape), número de dimensiones (ndim) y tipo de datos (dtype). Un vector de 12 valores y una matriz de 3 por 4 contienen el mismo número de elementos, pero sus ejes significan cosas distintas. Comprueba la forma antes de operar con matrices de características."],
+        ["Vectorizar", "Multiplicar un array por 2 opera sobre sus elementos; no repite el contenedor como sucede con una lista Python. Las operaciones vectorizadas hacen explícita una operación sobre un conjunto de valores y aprovechan implementaciones especializadas."],
+        ["reshape y broadcasting", "reshape reorganiza sin inventar ni eliminar elementos: el producto de las nuevas dimensiones debe coincidir con el tamaño original. Broadcasting permite operar con formas compatibles; no implica que dos formas arbitrarias se puedan sumar. Una operación numéricamente válida puede seguir siendo incorrecta si confundes filas con columnas."],
+        ["Máscaras booleanas", "a > 5 produce un array de booleanos. a[a > 5] conserva los valores correspondientes a True. No selecciona «desde el índice 5». Para combinar condiciones sobre arrays usa operadores vectorizados y paréntesis."],
+        ["Agregación por ejes", "En una matriz de filas-observaciones y columnas-variables, mean(axis=0) resume cada columna y mean(axis=1) resume cada fila. Antes de interpretar un número, comprueba qué dimensión estás reduciendo y qué unidades tiene."]
+      ],
+      "example": "import numpy as np\na = np.array([2, 5, 8, 11])\na * 2                 # [4, 10, 16, 22]\na[a > 5]              # [8, 11]\nm = a.reshape(2, 2)   # [[2, 5], [8, 11]]\nm.mean(axis=0)        # [5, 8]: media de cada columna\nm.mean(axis=1)        # [3.5, 9.5]: media de cada fila",
+      "trap": "Confundir a[5:] —selección por posición— con a[a > 5] —selección por valor—.",
+      "challenge": "Tienes 15 observaciones de 4 variables. ¿Cuál es la forma de X y qué devuelve X.mean(axis=0)?",
+      "answer": "X.shape es (15, 4). La media por axis=0 devuelve cuatro valores, uno por variable."
+    },
+    {
+      "title": "Pandas: inspeccionar y limpiar con criterio",
+      "source": "5073_2_Datu_Zientzia.pdf, pp. 14–20; guía docente, Pandas Iragazkiak.",
+      "sections": [
+        ["Inspeccionar antes de tocar", "head ayuda a reconocer columnas; shape cuenta filas y columnas; info y dtypes muestran tipos; isna().sum() cuenta nulos; value_counts revela la distribución de una etiqueta. Describe qué significa una fila y las unidades. Un número de aspecto extraño puede ser un identificador o un valor válido del dominio."],
+        ["Máscaras y asignación", "Con Series usa & para conjunción y | para disyunción, con cada comparación entre paréntesis. and/or esperan una verdad única y no son la forma normal de combinar comparaciones de columnas. .loc permite elegir filas y columnas en una sola operación; evita depender de asignaciones encadenadas."],
+        ["Nulos, imposibles y duplicados son problemas distintos", "dropna descarta según eje, subset y how; fillna sustituye; drop_duplicates elimina repeticiones. No los intercambies. En una cámara frigorífica, una temperatura negativa puede ser normal; una potencia negativa puede ser inválida según las reglas del caso. Explica cuántas filas pierdes y el posible sesgo de descartar."],
+        ["Reglas del caso frente a parámetros aprendidos", "Rechazar temperaturas fuera de un rango fijado en el enunciado no aprende del test. Calcular la mediana del conjunto completo para imputar sí utiliza información de test. Si hay imputación aprendida, se ajusta en train y se aplica sin reaprender al resto. Nunca inventes la etiqueta que falta."],
+        ["Traza de limpieza", "Conserva el CSV original, registra los descartes y cuenta filas antes y después. Los duplicados entre train y test pueden inflar resultados. Si hay grupos o fechas, razona la separación que exige el problema en lugar de usar un split aleatorio por costumbre."]
+      ],
+      "example": "df.columns = [c.strip().lower().replace(' ', '_') for c in df.columns]\nprint(df.shape, df.dtypes, df.isna().sum())\n\ndf = df.drop_duplicates()\n# Regla de este caso, no universal:\nvalidas = df['temperatura_c'].between(-30, 15)\nlimpio = df.loc[validas].copy()\nseleccion = limpio.loc[(limpio['potencia_w'] >= 0) & (limpio['averia'] == 1)]\n# Asignación explícita de ejemplo:\nlimpio.loc[limpio['potencia_w'] < 0, 'potencia_w'] = 0",
+      "trap": "«Quitar todos los negativos» destruye datos válidos si la magnitud admite valores negativos. Además, convertir un inválido en cero es una decisión distinta de descartarlo.",
+      "challenge": "Una columna de stock tiene nulos y valores extremos. ¿Cuándo calcularías la mediana si quieres evaluar un modelo con un test reservado?",
+      "answer": "Después de separar train/test, únicamente con train; en CV, dentro de cada fold de entrenamiento. Justificaría la mediana por su menor sensibilidad a extremos y revisaría el significado de los nulos."
+    },
+    {
+      "title": "Tablas y gráficos: elegir la operación adecuada",
+      "source": "5073_2_Datu_Zientzia.ipynb, §2.4–2.5, §3–5.",
+      "sections": [
+        ["Agrupar para responder una pregunta", "groupby agrupa observaciones y luego permite resumirlas. No significa lo mismo la media por cámara que la media por lectura si cada cámara tiene distinto número de registros. La agregación debe respetar la unidad que quieres comparar."],
+        ["Unir por claves o apilar", "merge relaciona tablas por claves; concat concatena por un eje. En un left merge se conservan las filas de la izquierda, pero claves repetidas en la derecha pueden multiplicarlas. Comprueba conteos y significado de la clave antes y después de unir."],
+        ["Figure y Axes", "Figure contiene el conjunto completo. Cada Axes es un área de gráfico con sus propios ejes y puede convivir con otros en la misma Figure. fig, ax = plt.subplots() hace explícita esa estructura. Pon títulos, variables y unidades que permitan interpretar sin leer el código."],
+        ["Elegir gráfico según la pregunta", "Un histograma resume la distribución de una variable; un boxplot facilita comparar distribuciones por grupo; un scatter muestra relación entre dos variables; una línea tiene sentido cuando existe un orden significativo, por ejemplo temporal. Dibujar una línea entre IDs arbitrarios puede sugerir una evolución que no existe."],
+        ["Versionado de datos y plataformas", "Git versiona código y archivos pequeños; DVC permite mantener referencias a datos y modelos grandes almacenados aparte. Al comparar herramientas abiertas con plataformas SaaS considera control, coste, mantenimiento e integración. Una plataforma cómoda no sustituye el razonamiento sobre datos."]
+      ],
+      "example": "resumen = df.groupby('camara_id')['temperatura_c'].agg(['count', 'mean', 'min', 'max'])\nclientes_con_ciudad = clientes.merge(ciudades, on='ciudad_id', how='left')\n\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\ndf.boxplot(column='temperatura_c', by='camara_id', ax=ax)\nax.set_ylabel('Temperatura (°C)')",
+      "trap": "Usar un gráfico vistoso que no permite contestar la pregunta, o interpretar una correlación visual como prueba de causalidad.",
+      "challenge": "Quieres comparar la dispersión de temperaturas de cuatro cámaras. ¿Qué gráfico elegirías y qué mirarías?",
+      "answer": "Un boxplot por cámara para comparar medianas, dispersión y posibles extremos, revisando también el número de lecturas y el contexto de cada grupo."
+    },
+    {
+      "title": "ML sin fugas: de X/y al Pipeline",
+      "source": "3_A_Adibide_koadernoa_URLa.ipynb §1.1–1.5; 3_A_Ariketa_koadernoa_URLa.ipynb §1 y §5.",
+      "sections": [
+        ["Define la tarea antes del modelo", "En clasificación y contiene categorías; en regresión contiene una magnitud numérica continua. X contiene predictores disponibles en el momento de inferencia. No dejes la etiqueta en X. Los IDs pueden introducir atajos sin sentido y no deben entrar cuando el enunciado los excluye."],
+        ["Recorrido de cinco pasos", "Carga y entiende los datos; separa predictores, etiqueta y conjuntos; prepara las variables; entrena; evalúa. La selección de hiperparámetros se realiza dentro del entrenamiento mediante validación. El test final no sirve para elegir repetidamente la configuración que mejor sale."],
+        ["fit, transform y predict", "fit aprende. En un scaler aprende medias y escalas; en un clasificador aprende parámetros de decisión. transform aplica una transformación ya ajustada. predict produce la salida del modelo. En train se aprende; en test se aplica. Ajustar un scaler nuevo al test cambia la representación y filtra información."],
+        ["Tratamiento por tipos", "SimpleImputer puede sustituir nulos con estadísticas de train. StandardScaler estandariza variables numéricas, algo útil para modelos sensibles a escala. OneHotEncoder representa categorías nominales sin inventar un orden; OrdinalEncoder solo expresa un orden con significado si lo defines y justificas. ColumnTransformer permite combinar tratamientos por columnas."],
+        ["Qué garantiza Pipeline y qué no", "Un Pipeline ajustado en train encadena la preparación y el modelo. Entregarlo completo a CV mantiene cada ajuste de preparación dentro del fold. No detecta por sí mismo grupos compartidos, información del futuro ni columnas derivadas de la etiqueta. Una buena estructura no arregla un diseño experimental incorrecto."]
+      ],
+      "example": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nfeatures = ['temperatura_c', 'potencia_w']\n# train y test ya definidos según el enunciado.\npipe = Pipeline([\n    ('scaler', StandardScaler()),\n    ('classifier', LogisticRegression(max_iter=1000, class_weight='balanced'))\n])\npipe.fit(train[features], train['averia'])\npred = pipe.predict(test[features])",
+      "trap": "Escalar antes del split o entregar a GridSearchCV unos datos preprocesados con estadísticas de todo el dataset.",
+      "challenge": "¿Por qué no hacemos fit_transform en train y otra vez fit_transform en test?",
+      "answer": "Porque el segundo ajuste aprende del test y usa otra referencia de transformación. Se ajusta con train y se transforma test con ese mismo ajuste."
+    },
+    {
+      "title": "Desbalance, matriz de confusión y métricas",
+      "source": "5073_3_Programazioa.pdf, métricas y umbral; 3_A_Ariketa_koadernoa_URLa.ipynb §2–3.",
+      "sections": [
+        ["Leer primero las clases", "Define qué significa positivo y qué error importa en el caso. Con labels=[0,1], confusion_matrix coloca las clases reales en filas y las predichas en columnas: [[TN, FP], [FN, TP]]. El support del reporte es el número real de ejemplos de cada clase."],
+        ["Precision y recall responden preguntas distintas", "Precision = TP/(TP+FP): de todas las alarmas, cuántas eran correctas. Recall = TP/(TP+FN): de todos los positivos reales, cuántos detectaste. F1 es la media armónica de ambas; accuracy cuenta todos los aciertos. Ninguna métrica sustituye el análisis del coste de los errores."],
+        ["Ejemplo calculado", "Supón TN=90, FP=6, FN=3, TP=1, en 100 casos. Accuracy es 91/100=91 %, precision es 1/7≈14,3 % y recall es 1/4=25 %. Una accuracy aparentemente alta convive con tres positivos de cuatro sin detectar. Comparar con siempre-negativo ayuda a contextualizar."],
+        ["Pesos y SMOTE", "class_weight='balanced' pondera las clases inversamente a su frecuencia de entrenamiento. No crea nuevas filas ni garantiza un aumento de recall. SMOTE sí genera ejemplos sintéticos y debe limitarse a entrenamiento; en CV, solo al train de cada fold. Un test remuestreado ya no representa la prevalencia que querías evaluar."],
+        ["Umbral y evaluación", "Si declaras positivo al superar una puntuación, bajar el umbral añade positivos predichos: recall aumenta o se mantiene y pueden crecer las falsas alarmas. Precision no es necesariamente monótona. Selecciona umbral en validación y evalúa una vez en test. Una puntuación no demuestra calibración ni probabilidad de fallo futuro."]
+      ],
+      "example": "from sklearn.metrics import confusion_matrix, classification_report\ncm = confusion_matrix(y_test, y_pred, labels=[0, 1])\ntn, fp, fn, tp = cm.ravel()\nprint(classification_report(y_test, y_pred, zero_division=0))\n\n# Si no hay positivos predichos, precision es indefinida.\n# zero_division=0 fija una convención de reporte; no demuestra precision real cero.",
+      "trap": "Llamar precision a la accuracy, invertir FP y FN, o concluir «modelo bueno» sin mirar la clase minoritaria.",
+      "challenge": "Con TN=80, FP=10, FN=2 y TP=8, calcula accuracy, precision y recall.",
+      "answer": "Accuracy=(80+8)/100=88 %. Precision=8/(8+10)≈44,4 %. Recall=8/(8+2)=80 %. Detectas ocho positivos de diez, pero diez de las dieciocho alarmas son falsas."
+    },
+    {
+      "title": "CV, GridSearch y persistencia",
+      "source": "3_A_Adibide_koadernoa_URLa.ipynb §1.6; ejercicios §4–5; apoyo 5072_3_Balidazio_Metodologia.pdf.",
+      "sections": [
+        ["Qué estima la validación cruzada", "La CV repite ajustes sobre diferentes particiones y muestra cómo varía el rendimiento. La media resume las puntuaciones y su dispersión informa sobre su variabilidad observada. Una desviación pequeña en unos folds no prueba que el sistema generalice a cualquier población ni que el dataset sea representativo."],
+        ["Elegir particiones coherentes", "Si varias filas pertenecen a una misma máquina, compartir esa máquina entre train y validación puede hacer la evaluación demasiado fácil para el objetivo de máquinas nuevas. Si el objetivo es temporal, no uses información futura para entrenar. La estrategia se elige según el uso y las condiciones del enunciado."],
+        ["GridSearchCV", "Recorre una rejilla de combinaciones y compara con un scoring elegido. En un Pipeline, classifier__C se refiere al parámetro C del paso classifier. Si hay 3 valores y 5 folds, habrá 15 ajustes de evaluación más el refit final por defecto. No uses el test como conjunto de selección."],
+        ["Qué guardar para inferir", "Guarda preparación y modelo juntos y conserva nombres, orden, unidades y dependencias. Cargar solo el clasificador y reconstruir un escalado distinto rompe la coherencia. El archivo de modelo debe ser de procedencia confiable y compatible con el entorno de carga."],
+        ["Cómo justificar una decisión", "Relaciona la métrica con el coste del caso: recall puede ser central cuando omitir positivos es costoso, pero no desaparece el coste de falsas alarmas. Expón la limitación del conjunto evaluado y no prometas una mejora por usar una técnica."]
+      ],
+      "example": "from sklearn.model_selection import GridSearchCV\nimport joblib\nsearch = GridSearchCV(\n    pipe, {'classifier__C': [0.1, 1, 10]},\n    scoring='recall', cv=5\n)\nsearch.fit(X_train, y_train)\nfinal = search.best_estimator_\npred = final.predict(X_test)\njoblib.dump(final, 'pipeline.joblib')",
+      "trap": "Probar muchas configuraciones contra el test y presentar después su mejor puntuación como evaluación independiente.",
+      "challenge": "¿Basta con guardar classifier para reproducir un Pipeline(StandardScaler, classifier)?",
+      "answer": "No. También necesitas el scaler ajustado y el contrato de columnas. Guardar el Pipeline completo mantiene ambos pasos juntos; aún hay que conservar esquema y compatibilidad del entorno."
+    },
+    {
+      "title": "Pydantic, API e interfaz: del modelo a una entrada válida",
+      "source": "3_A_Adibide_koadernoa_URLa.ipynb §2–3; ejercicios §6; guía docente, API Eskemak.",
+      "sections": [
+        ["Contrato de entrada", "BaseModel declara campos y tipos. field_validator añade restricciones como rangos, finitud y longitud. Que un dato sea float no implica que sea válido para el dominio. No rechaces todas las temperaturas negativas si el caso es refrigeración; valida el rango real del enunciado."],
+        ["Secuencia de inferencia", "Recibir → validar → construir una fila con las mismas columnas y unidades → usar el Pipeline entrenado → devolver salida identificando la clase y su puntuación. predict_proba devuelve una columna por clase: localiza la correspondiente a 1 mediante classes_. No asumas que la puntuación de la clase elegida siempre representa el evento positivo."],
+        ["FastAPI", "Expone rutas y operaciones HTTP. GET suele consultar y POST puede recibir una solicitud de inferencia. El modelo se carga al arrancar cada proceso y se reutiliza en las solicitudes; no se vuelve a entrenar ni a ajustar el scaler por petición. La validación de datos no sustituye autenticación ni control de acceso."],
+        ["Streamlit", "Ofrece widgets, tablas y gráficos para una interfaz interactiva. El script normalmente se reejecuta al interactuar; session_state conserva estado y la caché evita trabajo repetido adecuado para ello. Puede llamar a una API o usar un modelo local. La interfaz visible no demuestra la calidad del modelo."],
+        ["Qué pide la práctica", "La guía exige construir un esquema BaseModel y un field_validator, además de limpieza, pipeline y métricas. No añade como requisito desplegar un servicio completo. En este simulacro debes probar entradas válidas e inválidas y realizar una inferencia con el orden correcto."]
+      ],
+      "example": "import math\nfrom pydantic import BaseModel, field_validator\n\nclass Solicitud(BaseModel):\n    potencia_w: float\n\n    @field_validator('potencia_w')\n    @classmethod\n    def potencia_valida(cls, valor):\n        if not math.isfinite(valor) or not 0 <= valor <= 6000:\n            raise ValueError('Potencia fuera de rango')\n        return valor\n\n# Solicitud(potencia_w=2500) válida.\n# Solicitud(potencia_w=-1) inválida.",
+      "trap": "Validar tipos sin validar límites, aceptar NaN o infinito, cambiar el orden de features o reaprender el scaler con una sola solicitud.",
+      "challenge": "¿Por qué una API puede devolver una respuesta HTTP correcta y aun así producir una inferencia errónea?",
+      "answer": "Porque HTTP solo verifica parte del intercambio: podrías haber invertido columnas, cambiado unidades, cargado otro modelo o aplicado un preprocesado incoherente. La validez del contrato y la evaluación del modelo requieren sus propias comprobaciones."
+    }
+  ],
+  "practical_hints": [
+    "Empieza mostrando shape, dtypes, isna().sum() y value_counts. Normaliza con una comprehension. Deduplica antes de aplicar las reglas del caso; registra por separado duplicados e inválidos. No imputes la etiqueta.",
+    "Define train con camara_id distinto de C04 y test con C04. features debe contener solo temperatura_c y potencia_w, en ese orden. Ajusta Pipeline únicamente con train; no selecciones el umbral en test.",
+    "Usa labels=[0,1] y lee [[TN,FP],[FN,TP]]. Calcula métricas del modelo y de un vector de ceros. Explica qué ocurre con precision cuando no se predice ningún positivo.",
+    "Comprueba math.isfinite y los rangos por campo. Prueba -30/15 °C y 0/6000 W como extremos válidos; añade casos fuera de rango, NaN e infinito. Construye un DataFrame con el mismo orden de features."
+  ]
+}
