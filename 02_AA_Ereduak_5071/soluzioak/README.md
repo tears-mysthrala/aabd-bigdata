@@ -5,6 +5,11 @@
 La resolución integral (3 paradigmas + fuzzy + feature engineering + ANEXO1/4) vive en `../../01_Erronka1_CNC_Guard/soluzioak/Ebazpena_CNC_Guard_eta_AA_Ereduak.md`.
 No duplicar: cualquier añadido específico 5071 va aquí y se referencia desde allí.
 
+## RA2 / RA6 — Ikusmena
+
+- [Ikusmen ariketak](02_Ikusmena/README.md): pixelak, aurreprozesamendua,
+  augmentation, zereginaren aukeraketa eta PCA + SVM auditoretza.
+
 ## IE1 — Sarrera
 
 - [Sarrera: ariketa eta eztabaida](IE1_Sarrera_Ariketak.md): kronologia Deep Blue/AlphaGo/ChatGPT, inferentzia-zuhaitza, sistema aditua (9 arau) eta MYCINen erantzukizunari buruzko erantzun-ereduak.
